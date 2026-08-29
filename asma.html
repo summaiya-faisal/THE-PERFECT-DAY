@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Perfect Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFBF6;
+    --card:#FFFFFF;
+    --ink:#4A4458;
+    --muted:#948DA8;
+    --line: rgba(74,68,88,0.08);
+
+    --blush:#FCE0E6;      --blush-deep:#FAD0D9;
+    --lavender:#E9E3F8;   --lavender-deep:#DAD0F3;
+    --mint:#DEF3E6;       --mint-deep:#C9ECD4;
+    --butter:#FFF3CE;     --butter-deep:#FFE9AE;
+    --peach:#FFE6D2;      --peach-deep:#FFD6B4;
+    --twilight:#8478B2;   --twilight-deep:#655A96;
+    --cream-ink:#FFF7EC;
+
+    --star:#FFC94D;
+    --coral:#FF9EAE;
+    --coral-deep:#FF8298;
+    --shadow: 0 10px 26px rgba(74,68,88,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Nunito', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{ font-family:'Fredoka', sans-serif; margin:0; font-weight:600; }
+  p{ line-height:1.6; }
+  a{color:inherit;}
+
+  /* ---------- buttons ---------- */
+  .btn-cute{
+    font-family:'Nunito', sans-serif; font-weight:800; font-size:0.92rem;
+    padding:13px 24px; border-radius:100px; border:none; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--card); color:var(--ink); box-shadow:var(--shadow);
+    text-decoration:none; transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, opacity .15s ease;
+  }
+  .btn-cute:hover{ transform:translateY(-2px) scale(1.02); }
+  .btn-cute:active{ transform:scale(0.96); }
+  .btn-cute:disabled{ opacity:0.45; cursor:not-allowed; transform:none; }
+  .btn-cute.solid{ background:var(--coral); color:#fff; }
+  .btn-cute.solid:hover{ background:var(--coral-deep); }
+  .btn-cute.small{ padding:9px 16px; font-size:0.82rem; box-shadow:none; border:1.5px solid var(--line); }
+  .btn-cute .dot{ width:7px; height:7px; border-radius:50%; background:var(--star); flex-shrink:0; }
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 26px;
+    background:rgba(255,251,246,0.8);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{ display:flex; align-items:center; gap:9px; font-family:'Fredoka', sans-serif; font-weight:600; font-size:1.05rem; }
+  .brand .blob{ width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg, var(--coral), var(--star)); }
+  nav{ display:flex; align-items:center; gap:6px; }
+  nav a{
+    text-decoration:none; font-weight:700; font-size:0.86rem; color:var(--ink);
+    padding:8px 14px; border-radius:100px; opacity:0.65; transition:all .15s ease;
+  }
+  nav a:hover{ opacity:1; background:var(--blush); }
+
+  .stars-badge{
+    position:relative; display:flex; align-items:center; gap:7px;
+    background:var(--card); border:1.5px solid var(--butter-deep); border-radius:100px;
+    padding:7px 14px 7px 10px; box-shadow:var(--shadow); font-weight:800; font-size:0.88rem;
+  }
+  .stars-badge svg{ width:17px; height:17px; }
+  .star-pop{
+    position:absolute; right:8px; top:-6px; font-family:'Fredoka'; font-weight:600;
+    font-size:0.78rem; color:var(--coral); pointer-events:none;
+    animation:floatUp 0.9s ease-out forwards;
+  }
+  @keyframes floatUp{ from{opacity:1; transform:translateY(0);} to{opacity:0; transform:translateY(-22px);} }
+
+  section{ padding:110px 24px 90px; position:relative; }
+  .wrap{ max-width:900px; margin:0 auto; }
+  .section-head{ margin-bottom:38px; max-width:560px; }
+  .chip{
+    display:inline-block; font-size:0.76rem; font-weight:800; letter-spacing:0.02em;
+    background:rgba(255,255,255,0.6); padding:5px 13px; border-radius:100px; margin-bottom:14px;
+  }
+  .section-head h2{ font-size:clamp(1.7rem, 3.6vw, 2.3rem); }
+  .section-head p{ margin-top:10px; opacity:0.75; font-size:0.98rem; }
+
+  /* ---------- hero ---------- */
+  #hero{
+    background:
+      radial-gradient(480px 320px at 12% 18%, var(--blush) 0%, transparent 70%),
+      radial-gradient(420px 300px at 88% 30%, var(--mint) 0%, transparent 70%),
+      radial-gradient(500px 340px at 50% 90%, var(--butter) 0%, transparent 70%),
+      var(--cream);
+    min-height:88vh; display:flex; flex-direction:column; justify-content:center;
+    padding-top:130px; text-align:center;
+  }
+  #hero .wrap{ display:flex; flex-direction:column; align-items:center; }
+  #hero h1{ font-size:clamp(2.2rem, 5.4vw, 3.4rem); line-height:1.15; max-width:640px; }
+  #hero h1 span{ color:var(--coral); }
+  #hero p.lede{ margin-top:16px; max-width:440px; font-size:1.02rem; opacity:0.75; }
+  .hero-actions{ display:flex; gap:12px; margin-top:30px; flex-wrap:wrap; justify-content:center; }
+  .hero-note{ margin-top:36px; font-size:0.82rem; opacity:0.55; font-weight:700; }
+
+  /* ---------- sky / mood ---------- */
+  #mood{ background:var(--lavender); }
+  .sky-grid{ display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
+  @media (max-width:760px){ .sky-grid{ grid-template-columns:repeat(2, 1fr); } }
+  .sky-swatch{
+    border-radius:20px; padding:18px 14px 14px; cursor:pointer;
+    border:2px solid transparent; background:var(--card); box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:12px; align-items:flex-start;
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1), border-color .15s ease;
+  }
+  .sky-swatch:hover{ transform:translateY(-3px) scale(1.02); }
+  .sky-swatch.selected{ border-color:var(--coral); }
+  .swatch-tile{ width:100%; height:44px; border-radius:14px; }
+  .sky-swatch h4{ font-size:0.95rem; }
+  .sky-swatch span{ font-size:0.76rem; opacity:0.6; line-height:1.4; }
+  .tile-clear{ background:linear-gradient(135deg,#CFEBF2,#EAF7F9); }
+  .tile-golden{ background:linear-gradient(135deg,#FFD9AE,#FFEFD2); }
+  .tile-overcast{ background:linear-gradient(135deg,#DADCE2,#EFF0F3); }
+  .tile-stormy{ background:linear-gradient(135deg,#A6AFCB,#CBD1E5); }
+  .tile-starlit{ background:linear-gradient(135deg,#B4A8DE,#D8CFF2); }
+
+  .mood-note{ margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; }
+  .mood-note input{
+    flex:1; min-width:220px; padding:13px 18px; border-radius:100px;
+    border:1.5px solid var(--line); font-family:'Nunito'; font-size:0.92rem;
+    background:var(--card);
+  }
+  .sky-strip-wrap{ margin-top:44px; }
+  .sky-strip-wrap h3{ font-size:0.85rem; font-family:'Nunito'; font-weight:800; opacity:0.6; margin-bottom:12px; }
+  .sky-strip{ display:flex; gap:6px; flex-wrap:wrap; min-height:16px; }
+  .sky-dot{ width:13px; height:13px; border-radius:50%; }
+  .empty-note{ font-size:0.85rem; opacity:0.5; }
+
+  /* ---------- routine ---------- */
+  #routine{ background:var(--mint); }
+  .routine-list{ display:flex; flex-direction:column; gap:10px; }
+  .routine-item{
+    display:flex; align-items:center; gap:14px; background:var(--card);
+    border-radius:18px; padding:14px 16px; box-shadow:var(--shadow);
+  }
+  .routine-check{
+    width:30px; height:30px; border-radius:50%; border:2px solid var(--mint-deep);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; cursor:pointer;
+    background:var(--cream); transition:all .18s cubic-bezier(.34,1.56,.64,1);
+  }
+  .routine-check svg{ width:15px; height:15px; opacity:0; transform:scale(0.5); transition:all .18s ease; }
+  .routine-item.done .routine-check{ background:var(--mint-deep); border-color:var(--mint-deep); transform:scale(1.06); }
+  .routine-item.done .routine-check svg{ opacity:1; transform:scale(1); }
+  .routine-text{ flex:1; font-weight:700; font-size:0.95rem; }
+  .routine-item.done .routine-text{ opacity:0.5; text-decoration:line-through; }
+  .routine-streak{
+    font-size:0.74rem; font-weight:800; color:var(--ink); opacity:0.55;
+    background:var(--mint); padding:5px 11px; border-radius:100px; white-space:nowrap;
+  }
+  .routine-del{ border:none; background:none; opacity:0.3; cursor:pointer; font-size:1rem; padding:2px 4px; }
+  .routine-del:hover{ opacity:0.8; }
+  .routine-add{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .routine-add input{
+    flex:1; min-width:220px; padding:13px 18px; border-radius:100px;
+    border:1.5px solid var(--line); font-family:'Nunito'; font-size:0.92rem; background:var(--card);
+  }
+  .routine-hint{ margin-top:20px; font-size:0.82rem; opacity:0.6; }
+
+  /* ---------- planner ---------- */
+  #plan{ background:var(--butter); }
+  .plan-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+  @media (max-width:900px){ .plan-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .plan-grid{ grid-template-columns:1fr; } }
+  .plan-col{
+    background:var(--card); border-radius:20px; padding:16px; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; min-height:250px;
+  }
+  .plan-col .time{ font-size:0.72rem; opacity:0.5; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; }
+  .plan-col h4{ font-size:1.05rem; margin-top:4px; }
+  .plan-list{ list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .plan-item{
+    display:flex; align-items:flex-start; gap:9px; background:var(--peach);
+    border-radius:12px; padding:9px 10px; font-size:0.85rem; line-height:1.4; font-weight:600;
+  }
+  .plan-item input[type=checkbox]{ margin-top:2px; accent-color:var(--coral); flex-shrink:0; }
+  .plan-item.done span.txt{ text-decoration:line-through; opacity:0.4; }
+  .plan-item span.txt{ flex:1; word-break:break-word; }
+  .plan-item .del{ cursor:pointer; opacity:0.35; font-size:0.85rem; border:none; background:none; padding:0 2px; }
+  .plan-item .del:hover{ opacity:1; }
+  .plan-add{ display:flex; gap:6px; margin-top:12px; }
+  .plan-add input{
+    flex:1; min-width:0; padding:9px 12px; border-radius:10px; border:1.5px solid var(--line);
+    font-size:0.83rem; font-family:'Nunito'; background:var(--cream);
+  }
+  .plan-empty{ font-size:0.78rem; opacity:0.45; padding:6px 2px; }
+
+  /* ---------- play / game ---------- */
+  #play{ background:linear-gradient(180deg, var(--peach), var(--twilight) 40%); color:var(--cream-ink); }
+  #play .section-head p{ opacity:0.85; }
+  #play .chip{ background:rgba(255,255,255,0.18); color:var(--cream-ink); }
+  .game-shell{
+    background:rgba(255,255,255,0.1); border:1.5px solid rgba(255,255,255,0.18);
+    border-radius:26px; padding:20px; backdrop-filter:blur(2px);
+  }
+  .game-hud{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    gap:12px; margin-bottom:14px; font-weight:800; font-size:0.86rem;
+  }
+  .game-hud .stat{ opacity:0.85; }
+  .game-hud .stat b{ color:#fff; font-size:1rem; }
+  .game-field{
+    position:relative; width:100%; height:340px; overflow:hidden; border-radius:18px;
+    background:radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.1), transparent 60%), var(--twilight-deep);
+    cursor:pointer;
+  }
+  .game-field::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,0.3) 50%, transparent 51%),
+                       radial-gradient(1.5px 1.5px at 30% 65%, rgba(255,255,255,0.25) 50%, transparent 51%),
+                       radial-gradient(1.5px 1.5px at 70% 30%, rgba(255,255,255,0.28) 50%, transparent 51%),
+                       radial-gradient(1.5px 1.5px at 85% 80%, rgba(255,255,255,0.22) 50%, transparent 51%),
+                       radial-gradient(1.5px 1.5px at 55% 10%, rgba(255,255,255,0.25) 50%, transparent 51%);
+  }
+  .game-overlay{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:10px; text-align:center; padding:24px;
+    background:rgba(101,90,150,0.55);
+  }
+  .game-overlay h4{ font-size:1.35rem; color:#fff; }
+  .game-overlay p{ font-size:0.86rem; opacity:0.85; max-width:320px; margin:0; line-height:1.5; }
+  .star-piece{
+    position:absolute; top:-24px; width:20px; height:20px; will-change:transform; cursor:pointer;
+    background:radial-gradient(circle, #FFF7DE 0%, var(--star) 60%, rgba(255,201,77,0) 72%);
+    border-radius:50%; filter:drop-shadow(0 0 6px rgba(255,215,140,0.7));
+    animation-name:fall; animation-timing-function:linear; animation-fill-mode:forwards;
+  }
+  .star-piece.golden{
+    width:26px; height:26px;
+    background:radial-gradient(circle, #FFFDF0 0%, #FFB020 55%, rgba(255,176,32,0) 72%);
+    filter:drop-shadow(0 0 10px rgba(255,176,32,0.85));
+  }
+  @keyframes fall{ to{ transform:translateY(var(--fall-distance)); } }
+  .pop{
+    position:absolute; font-family:'Fredoka'; font-weight:600; font-size:0.78rem; color:#FFE9B0;
+    pointer-events:none; animation:popup 0.7s ease-out forwards;
+  }
+  @keyframes popup{ from{ opacity:1; transform:translateY(0); } to{ opacity:0; transform:translateY(-24px); } }
+  .game-footnote{ margin-top:14px; font-size:0.8rem; opacity:0.75; text-align:center; }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--twilight); color:var(--cream-ink); padding:80px 24px 56px; text-align:center;
+  }
+  footer blockquote{
+    font-family:'Fredoka', sans-serif; font-weight:500; font-size:clamp(1.2rem, 2.6vw, 1.6rem);
+    max-width:600px; margin:0 auto; line-height:1.5;
+  }
+  footer .fine{ margin-top:22px; font-size:0.8rem; opacity:0.65; font-weight:700; }
+
+  ::selection{ background:var(--butter-deep); color:var(--ink); }
+  :focus-visible{ outline:2px solid var(--coral); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="blob"></span> The Perfect Day</div>
+  <nav>
+    <a href="#mood">Sky</a>
+    <a href="#routine">Routine</a>
+    <a href="#plan">Plan</a>
+    <a href="#play">Play</a>
+  </nav>
+  <div class="stars-badge">
+    <svg viewBox="0 0 20 20" fill="none"><path d="M10 1.5 12.4 7 18.5 7.7 14 11.8 15.3 18 10 14.7 4.7 18 6 11.8 1.5 7.7 7.6 7Z" fill="#FFC94D"/></svg>
+    <span id="starsCount">0</span>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="chip">a soft little corner for your day</div>
+    <h1>Small routines,<br>a gentle <span>perfect</span> day.</h1>
+    <p class="lede">Check in with how you feel, tick off a few kind habits, lay out your hours &mdash; and earn a little star for each one.</p>
+    <div class="hero-actions">
+      <a href="#mood" class="btn-cute solid">Check my sky</a>
+      <a href="#routine" class="btn-cute">Start my routine</a>
+    </div>
+    <div class="hero-note">every finished habit earns a star &middot; spend stars to play below</div>
+  </div>
+</section>
+
+<section id="mood">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="chip">sky check</div>
+      <h2>How's your sky today?</h2>
+      <p>Pick what matches how the day feels. A note is optional.</p>
+    </div>
+
+    <div class="sky-grid" id="skyGrid">
+      <div class="sky-swatch" data-mood="Clear" data-color="#CFEBF2">
+        <div class="swatch-tile tile-clear"></div>
+        <h4>Clear</h4>
+        <span>Steady and easy</span>
+      </div>
+      <div class="sky-swatch" data-mood="Golden" data-color="#FFD9AE">
+        <div class="swatch-tile tile-golden"></div>
+        <h4>Golden</h4>
+        <span>Warm and glowing</span>
+      </div>
+      <div class="sky-swatch" data-mood="Overcast" data-color="#DADCE2">
+        <div class="swatch-tile tile-overcast"></div>
+        <h4>Overcast</h4>
+        <span>Flat, quietly fine</span>
+      </div>
+      <div class="sky-swatch" data-mood="Stormy" data-color="#A6AFCB">
+        <div class="swatch-tile tile-stormy"></div>
+        <h4>Stormy</h4>
+        <span>A lot going on</span>
+      </div>
+      <div class="sky-swatch" data-mood="Starlit" data-color="#B4A8DE">
+        <div class="swatch-tile tile-starlit"></div>
+        <h4>Starlit</h4>
+        <span>Quiet and reflective</span>
+      </div>
+    </div>
+
+    <div class="mood-note">
+      <input type="text" id="moodNoteInput" placeholder="Optional: what's making it that way?" maxlength="140">
+      <button id="logMoodBtn" class="btn-cute solid" disabled>Log this sky</button>
+    </div>
+
+    <div class="sky-strip-wrap">
+      <h3 id="stripLabel">recent skies</h3>
+      <div class="sky-strip" id="skyStrip"></div>
+    </div>
+  </div>
+</section>
+
+<section id="routine">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="chip">daily routine</div>
+      <h2>A few kind little habits.</h2>
+      <p>Tick one off whenever it's done. Each one earns a star, and streaks earn a bonus.</p>
+    </div>
+
+    <div class="routine-list" id="routineList"></div>
+
+    <div class="routine-add">
+      <input type="text" id="routineInput" placeholder="Add your own routine..." maxlength="60">
+      <button id="routineAddBtn" class="btn-cute small">Add habit</button>
+    </div>
+    <div class="routine-hint">habits reset each day &middot; keep a streak going for bonus stars</div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="chip">day plan</div>
+      <h2>Lay out the hours.</h2>
+      <p>Four stretches of the day, in order. Add what belongs where.</p>
+    </div>
+
+    <div class="plan-grid" id="planGrid">
+      <div class="plan-col" data-block="morning">
+        <div class="time">05:00 &ndash; 11:00</div>
+        <h4>Morning</h4>
+        <ul class="plan-list"></ul>
+        <div class="plan-add"><input type="text" placeholder="Add something..." maxlength="80"><button class="btn-cute small">Add</button></div>
+      </div>
+      <div class="plan-col" data-block="afternoon">
+        <div class="time">11:00 &ndash; 16:00</div>
+        <h4>Afternoon</h4>
+        <ul class="plan-list"></ul>
+        <div class="plan-add"><input type="text" placeholder="Add something..." maxlength="80"><button class="btn-cute small">Add</button></div>
+      </div>
+      <div class="plan-col" data-block="evening">
+        <div class="time">16:00 &ndash; 20:00</div>
+        <h4>Evening</h4>
+        <ul class="plan-list"></ul>
+        <div class="plan-add"><input type="text" placeholder="Add something..." maxlength="80"><button class="btn-cute small">Add</button></div>
+      </div>
+      <div class="plan-col" data-block="night">
+        <div class="time">20:00 &ndash; 00:00</div>
+        <h4>Night</h4>
+        <ul class="plan-list"></ul>
+        <div class="plan-add"><input type="text" placeholder="Add something..." maxlength="80"><button class="btn-cute small">Add</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="chip">star catch</div>
+      <h2>Spend a star, catch some stars.</h2>
+      <p>Each round costs one star to start. Small ones are worth 1, golden ones are worth 3. A great round earns a star back.</p>
+    </div>
+
+    <div class="game-shell">
+      <div class="game-hud">
+        <div class="stat">Score <b id="gameScore">0</b></div>
+        <div class="stat">Time <b id="gameTime">20</b>s</div>
+        <div class="stat">Costs <b>1</b> star</div>
+        <button id="gameBtn" class="btn-cute solid">Play (1 star)</button>
+      </div>
+      <div class="game-field" id="gameField">
+        <div class="game-overlay" id="gameOverlay">
+          <h4>Make a wish</h4>
+          <p>Complete a habit or two above to earn a star, then come catch some falling ones here.</p>
+        </div>
+      </div>
+      <div class="game-footnote" id="gameFootnote"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <blockquote>"A perfect day isn't one with nothing wrong in it &mdash; it's one you actually noticed."</blockquote>
+  <div class="fine" id="footerStars">today's stars: 0</div>
+</footer>
+
+<script>
+(function(){
+  const MOOD_KEY = 'perfect-day:moods';
+  const TASK_KEY = 'perfect-day:tasks';
+  const ROUTINE_KEY = 'perfect-day:routine';
+  const STARS_KEY = 'perfect-day:stars';
+  const BLOCKS = ['morning','afternoon','evening','night'];
+
+  let selectedMood = null;
+  let moods = [];
+  let tasks = { morning:[], afternoon:[], evening:[], night:[] };
+  let routines = [];
+  let stars = 0;
+  let starsEarnedToday = 0;
+
+  async function safeGet(key){
+    try{ const res = await window.storage.get(key, false); return res ? JSON.parse(res.value) : null; }
+    catch(e){ return null; }
+  }
+  async function safeSet(key, value){
+    try{ await window.storage.set(key, JSON.stringify(value), false); }
+    catch(e){ /* storage unavailable, app still works in-memory */ }
+  }
+  function todayStr(){ return new Date().toDateString(); }
+  function yesterdayStr(){ const d = new Date(); d.setDate(d.getDate()-1); return d.toDateString(); }
+
+  // ---------- stars badge ----------
+  const starsCountEl = document.getElementById('starsCount');
+  const starsBadge = document.querySelector('.stars-badge');
+  const footerStars = document.getElementById('footerStars');
+
+  function renderStars(){
+    starsCountEl.textContent = stars;
+    footerStars.textContent = `today's stars earned: ${starsEarnedToday}`;
+    updateGameGate();
+  }
+  function popStars(amount){
+    const pop = document.createElement('div');
+    pop.className = 'star-pop';
+    pop.textContent = (amount > 0 ? '+' : '') + amount;
+    starsBadge.appendChild(pop);
+    setTimeout(() => pop.remove(), 900);
+  }
+  async function addStars(amount){
+    stars = Math.max(0, stars + amount);
+    if(amount > 0) starsEarnedToday += amount;
+    await safeSet(STARS_KEY, { stars, starsEarnedToday, date: todayStr() });
+    popStars(amount);
+    renderStars();
+  }
+
+  // ---------- mood tracker ----------
+  const skyGrid = document.getElementById('skyGrid');
+  const noteInput = document.getElementById('moodNoteInput');
+  const logBtn = document.getElementById('logMoodBtn');
+  const strip = document.getElementById('skyStrip');
+  const stripLabel = document.getElementById('stripLabel');
+
+  skyGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('.sky-swatch');
+    if(!card) return;
+    [...skyGrid.children].forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedMood = { mood: card.dataset.mood, color: card.dataset.color };
+    logBtn.disabled = false;
+  });
+
+  function renderStrip(){
+    strip.innerHTML = '';
+    if(moods.length === 0){
+      stripLabel.textContent = 'recent skies';
+      const p = document.createElement('div');
+      p.className = 'empty-note';
+      p.textContent = 'No skies logged yet — today\'s will be the first.';
+      strip.appendChild(p);
+      return;
+    }
+    stripLabel.textContent = `recent skies (${moods.length} logged)`;
+    moods.slice(-40).forEach(m => {
+      const dot = document.createElement('div');
+      dot.className = 'sky-dot';
+      dot.style.background = m.color;
+      const when = new Date(m.at);
+      const dateStr = when.toLocaleDateString(undefined, { month:'short', day:'numeric' });
+      dot.title = m.note ? `${m.mood} · ${dateStr} — ${m.note}` : `${m.mood} · ${dateStr}`;
+      strip.appendChild(dot);
+    });
+  }
+
+  logBtn.addEventListener('click', async () => {
+    if(!selectedMood) return;
+    moods.push({ mood: selectedMood.mood, color: selectedMood.color, note: noteInput.value.trim(), at: Date.now() });
+    await safeSet(MOOD_KEY, moods);
+    renderStrip();
+    noteInput.value = '';
+    [...skyGrid.children].forEach(c => c.classList.remove('selected'));
+    selectedMood = null;
+    logBtn.disabled = true;
+    logBtn.textContent = 'Logged';
+    setTimeout(() => { logBtn.textContent = 'Log this sky'; }, 1400);
+  });
+
+  // ---------- routine tracker ----------
+  const routineList = document.getElementById('routineList');
+  const routineInput = document.getElementById('routineInput');
+  const routineAddBtn = document.getElementById('routineAddBtn');
+  const CHECK_SVG = '<svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5 8 14.5 16 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function ensureRoutineDay(item){
+    if(item.lastDoneDate === todayStr()) return;
+    if(item.lastDoneDate !== yesterdayStr()) item.streak = 0;
+    item.doneToday = false;
+  }
+
+  function renderRoutines(){
+    routineList.innerHTML = '';
+    routines.forEach(item => {
+      ensureRoutineDay(item);
+      const row = document.createElement('div');
+      row.className = 'routine-item' + (item.doneToday ? ' done' : '');
+      row.innerHTML = `
+        <div class="routine-check">${CHECK_SVG}</div>
+        <div class="routine-text"></div>
+        <div class="routine-streak">${item.streak > 0 ? item.streak + '-day streak' : 'new habit'}</div>
+        <button class="routine-del" aria-label="Remove">&times;</button>
+      `;
+      row.querySelector('.routine-text').textContent = item.text;
+      row.querySelector('.routine-check').addEventListener('click', () => toggleRoutine(item));
+      row.querySelector('.routine-del').addEventListener('click', async () => {
+        routines = routines.filter(r => r.id !== item.id);
+        await safeSet(ROUTINE_KEY, routines);
+        renderRoutines();
+      });
+      routineList.appendChild(row);
+    });
+  }
+
+  async function toggleRoutine(item){
+    if(!item.doneToday){
+      item._prevStreak = item.streak;
+      item._prevDate = item.lastDoneDate;
+      item.streak = (item.lastDoneDate === yesterdayStr()) ? item.streak + 1 : 1;
+      item.lastDoneDate = todayStr();
+      item.doneToday = true;
+      const bonus = (item.streak % 5 === 0) ? 2 : 0;
+      await addStars(1 + bonus);
+    } else {
+      item.streak = item._prevStreak || 0;
+      item.lastDoneDate = item._prevDate || null;
+      item.doneToday = false;
+      const bonus = ((item._prevStreak + 1) % 5 === 0) ? 2 : 0;
+      await addStars(-(1 + bonus));
+    }
+    await safeSet(ROUTINE_KEY, routines);
+    renderRoutines();
+  }
+
+  async function addRoutine(){
+    const text = routineInput.value.trim();
+    if(!text) return;
+    routines.push({ id: Date.now() + Math.random().toString(16).slice(2), text, streak:0, doneToday:false, lastDoneDate:null });
+    await safeSet(ROUTINE_KEY, routines);
+    routineInput.value = '';
+    renderRoutines();
+  }
+  routineAddBtn.addEventListener('click', addRoutine);
+  routineInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') addRoutine(); });
+
+  // ---------- planner ----------
+  const planGrid = document.getElementById('planGrid');
+
+  function renderTasks(){
+    BLOCKS.forEach(block => {
+      const col = planGrid.querySelector(`[data-block="${block}"]`);
+      const list = col.querySelector('.plan-list');
+      list.innerHTML = '';
+      const items = tasks[block] || [];
+      if(items.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'plan-empty';
+        empty.textContent = 'Nothing here yet.';
+        list.appendChild(empty);
+        return;
+      }
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'plan-item' + (item.done ? ' done' : '');
+        li.innerHTML = `<input type="checkbox" ${item.done ? 'checked' : ''}><span class="txt"></span><button class="del" aria-label="Remove">&times;</button>`;
+        li.querySelector('.txt').textContent = item.text;
+        li.querySelector('input').addEventListener('change', async () => {
+          item.done = !item.done;
+          await safeSet(TASK_KEY, tasks);
+          renderTasks();
+        });
+        li.querySelector('.del').addEventListener('click', async () => {
+          tasks[block] = tasks[block].filter(t => t.id !== item.id);
+          await safeSet(TASK_KEY, tasks);
+          renderTasks();
+        });
+        list.appendChild(li);
+      });
+    });
+  }
+
+  planGrid.querySelectorAll('.plan-col').forEach(col => {
+    const block = col.dataset.block;
+    const input = col.querySelector('.plan-add input');
+    const button = col.querySelector('.plan-add button');
+    async function addTask(){
+      const text = input.value.trim();
+      if(!text) return;
+      tasks[block] = tasks[block] || [];
+      tasks[block].push({ id: Date.now() + Math.random().toString(16).slice(2), text, done:false });
+      await safeSet(TASK_KEY, tasks);
+      input.value = '';
+      renderTasks();
+    }
+    button.addEventListener('click', addTask);
+    input.addEventListener('keydown', (e) => { if(e.key === 'Enter') addTask(); });
+  });
+
+  // ---------- game: catch the stars ----------
+  const gameField = document.getElementById('gameField');
+  const gameOverlay = document.getElementById('gameOverlay');
+  const gameBtn = document.getElementById('gameBtn');
+  const gameScoreEl = document.getElementById('gameScore');
+  const gameTimeEl = document.getElementById('gameTime');
+  const gameFootnote = document.getElementById('gameFootnote');
+  const ROUND_SECONDS = 20;
+  const GREAT_SCORE = 8;
+
+  let gameRunning = false;
+  let gameScore = 0;
+  let timeLeft = ROUND_SECONDS;
+  let spawnTimer = null;
+  let countdownTimer = null;
+  let bestScore = 0;
+
+  function updateGameGate(){
+    if(gameRunning) return;
+    if(stars < 1){
+      gameBtn.disabled = true;
+      gameFootnote.textContent = 'Complete a routine habit above to earn your next star.';
+    } else {
+      gameBtn.disabled = false;
+      gameFootnote.textContent = `You have ${stars} star${stars === 1 ? '' : 's'} to spend.`;
+    }
+  }
+
+  function spawnStar(){
+    if(!gameRunning) return;
+    const isGolden = Math.random() < 0.15;
+    const star = document.createElement('div');
+    star.className = 'star-piece' + (isGolden ? ' golden' : '');
+    const fieldWidth = gameField.clientWidth;
+    const fieldHeight = gameField.clientHeight;
+    const size = isGolden ? 26 : 20;
+    const x = Math.random() * (fieldWidth - size);
+    const duration = 2.4 + Math.random() * 2.2;
+    star.style.left = x + 'px';
+    star.style.setProperty('--fall-distance', (fieldHeight + 40) + 'px');
+    star.style.animationDuration = duration + 's';
+
+    let caught = false;
+    star.addEventListener('click', () => {
+      if(caught || !gameRunning) return;
+      caught = true;
+      const value = isGolden ? 3 : 1;
+      gameScore += value;
+      gameScoreEl.textContent = gameScore;
+      const pop = document.createElement('div');
+      pop.className = 'pop';
+      pop.textContent = '+' + value;
+      pop.style.left = star.style.left;
+      pop.style.top = star.getBoundingClientRect().top - gameField.getBoundingClientRect().top + 'px';
+      gameField.appendChild(pop);
+      setTimeout(() => pop.remove(), 700);
+      star.remove();
+    });
+    star.addEventListener('animationend', () => { if(!caught) star.remove(); });
+    gameField.appendChild(star);
+  }
+
+  async function endRound(){
+    gameRunning = false;
+    clearInterval(spawnTimer);
+    clearInterval(countdownTimer);
+    gameField.querySelectorAll('.star-piece').forEach(s => s.remove());
+    bestScore = Math.max(bestScore, gameScore);
+    let rewardLine = '';
+    if(gameScore >= GREAT_SCORE){
+      await addStars(1);
+      rewardLine = `<p>Great round — you earned a star back!</p>`;
+    } else {
+      rewardLine = `<p>Best so far: ${bestScore}. Catch ${GREAT_SCORE}+ next time to win a star back.</p>`;
+    }
+    gameOverlay.innerHTML = `<h4>${gameScore} points caught</h4>${rewardLine}`;
+    gameOverlay.style.display = 'flex';
+    gameBtn.textContent = 'Play (1 star)';
+    updateGameGate();
+  }
+
+  function startRound(){
+    if(stars < 1) return;
+    gameRunning = true;
+    gameScore = 0;
+    timeLeft = ROUND_SECONDS;
+    gameScoreEl.textContent = '0';
+    gameTimeEl.textContent = String(timeLeft);
+    gameOverlay.style.display = 'none';
+    gameBtn.disabled = true;
+    gameBtn.textContent = 'Falling...';
+    gameFootnote.textContent = 'Catch the small stars for 1, golden ones for 3.';
+    addStars(-1);
+
+    spawnTimer = setInterval(spawnStar, 550);
+    spawnStar();
+    countdownTimer = setInterval(() => {
+      timeLeft -= 1;
+      gameTimeEl.textContent = String(Math.max(timeLeft, 0));
+      if(timeLeft <= 0) endRound();
+    }, 1000);
+  }
+  gameBtn.addEventListener('click', () => { if(!gameRunning) startRound(); });
+
+  // ---------- init ----------
+  (async function init(){
+    const storedMoods = await safeGet(MOOD_KEY);
+    const storedTasks = await safeGet(TASK_KEY);
+    const storedRoutines = await safeGet(ROUTINE_KEY);
+    const storedStars = await safeGet(STARS_KEY);
+
+    if(Array.isArray(storedMoods)) moods = storedMoods;
+    if(storedTasks && typeof storedTasks === 'object'){
+      tasks = Object.assign({ morning:[], afternoon:[], evening:[], night:[] }, storedTasks);
+    }
+    if(Array.isArray(storedRoutines) && storedRoutines.length){
+      routines = storedRoutines;
+    } else {
+      routines = [
+        { id:'r1', text:'Drink a glass of water', streak:0, doneToday:false, lastDoneDate:null },
+        { id:'r2', text:'Stretch for a few minutes', streak:0, doneToday:false, lastDoneDate:null },
+        { id:'r3', text:'Step outside for fresh air', streak:0, doneToday:false, lastDoneDate:null },
+        { id:'r4', text:'Write one gratitude line', streak:0, doneToday:false, lastDoneDate:null },
+        { id:'r5', text:'Tidy one small space', streak:0, doneToday:false, lastDoneDate:null }
+      ];
+      await safeSet(ROUTINE_KEY, routines);
+    }
+    if(storedStars && typeof storedStars === 'object'){
+      stars = storedStars.date === todayStr() ? (storedStars.stars || 0) : (storedStars.stars || 0);
+      starsEarnedToday = storedStars.date === todayStr() ? (storedStars.starsEarnedToday || 0) : 0;
+    }
+
+    renderStrip();
+    renderRoutines();
+    renderTasks();
+    renderStars();
+  })();
+})();
+</script>
+
+</body>
+</html>
